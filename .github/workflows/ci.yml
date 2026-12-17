@@ -27,7 +27,7 @@ jobs:
       - name: Run pytest suite
         env:
           LLM_PROVIDER: offline
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Run benchmark smoke verification
         env:
