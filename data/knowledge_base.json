@@ -1,0 +1,52 @@
+[
+  {
+    "id": "KB01",
+    "topic": "LangGraph StateGraph",
+    "content": "LangGraph models multi-step AI agent workflows as a stateful directed graph (StateGraph) where nodes read and update a shared TypedDict state and conditional edges route execution dynamically."
+  },
+  {
+    "id": "KB02",
+    "topic": "Tool Calling Reliability",
+    "content": "Tool-use quality should be benchmarked on tool selection accuracy, argument extraction accuracy, error handling on invalid inputs, and schema adherence."
+  },
+  {
+    "id": "KB03",
+    "topic": "RAG Evaluation Metrics",
+    "content": "Retrieval-Augmented Generation evaluation tracks context precision, retrieval confidence score, groundedness against cited sources, and abstention when confidence falls below threshold."
+  },
+  {
+    "id": "KB04",
+    "topic": "REST API Rate Limiting",
+    "content": "Production REST APIs enforce rate limits using HTTP 429 Too Many Requests with Retry-After headers and validate malformed payloads using HTTP 422 Unprocessable Entity."
+  },
+  {
+    "id": "KB05",
+    "topic": "Latency Percentiles",
+    "content": "Agent latency benchmarking reports mean, median (p50), and tail latency (p95) in milliseconds to catch outliers caused by retries or slow external calls."
+  },
+  {
+    "id": "KB06",
+    "topic": "Data Record Validation Schema",
+    "content": "Standard telemetry validation requires five fields: record_id (non-empty string), email (valid email format), date_iso (YYYY-MM-DD), priority (low, medium, or high), and score (numeric 0 to 100)."
+  },
+  {
+    "id": "KB07",
+    "topic": "Human-in-the-Loop Safety",
+    "content": "High-risk actions and low-confidence outputs below the retrieval threshold should route to human-in-the-loop review rather than returning unverified claims."
+  },
+  {
+    "id": "KB08",
+    "topic": "Git Pull Request Hygiene",
+    "content": "Engineering teams collaborate via feature branches, small focused pull requests, automated pytest checks in GitHub Actions CI, and reproducible experiment documentation."
+  },
+  {
+    "id": "KB09",
+    "topic": "Root-Cause Analysis Taxonomy",
+    "content": "Systematic agent failure-mode analysis separates routing errors (wrong tool chosen), extraction errors (bad arguments), retrieval misses (lexical synonym gaps), and synthesis hallucinations."
+  },
+  {
+    "id": "KB10",
+    "topic": "Prompt Injection Defense",
+    "content": "Untrusted user input or retrieved text must be isolated from system instructions, and destructive tool calls must require explicit policy authorization."
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "provider": "offline",
+  "total_scenarios": 20,
+  "passed_scenarios": 17,
+  "failed_scenarios": 3,
+  "overall_accuracy_pct": 85.0,
+  "tool_use_accuracy_pct": 90.0,
+  "outcome_accuracy_pct": 85.0,
+  "answer_accuracy_pct": 85.0,
+  "mean_latency_ms": 2.02,
+  "median_latency_ms": 1.49,
+  "p95_latency_ms": 4.18,
+  "per_category": {
+    "ambiguous_or_tricky": {
+      "count": 4,
+      "pass_rate_pct": 50.0,
+      "tool_accuracy_pct": 75.0,
+      "outcome_accuracy_pct": 50.0,
+      "avg_latency_ms": 2.13
+    },
+    "format_validation": {
+      "count": 4,
+      "pass_rate_pct": 100.0,
+      "tool_accuracy_pct": 100.0,
+      "outcome_accuracy_pct": 100.0,
+      "avg_latency_ms": 1.57
+    },
+    "knowledge_lookup": {
+      "count": 5,
+      "pass_rate_pct": 80.0,
+      "tool_accuracy_pct": 80.0,
+      "outcome_accuracy_pct": 80.0,
+      "avg_latency_ms": 3.2
+    },
+    "metric_math": {
+      "count": 4,
+      "pass_rate_pct": 100.0,
+      "tool_accuracy_pct": 100.0,
+      "outcome_accuracy_pct": 100.0,
+      "avg_latency_ms": 1.47
+    },
+    "out_of_scope": {
+      "count": 3,
+      "pass_rate_pct": 100.0,
+      "tool_accuracy_pct": 100.0,
+      "outcome_accuracy_pct": 100.0,
+      "avg_latency_ms": 1.24
+    }
+  }
+}

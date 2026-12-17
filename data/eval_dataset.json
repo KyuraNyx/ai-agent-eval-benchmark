@@ -1,0 +1,231 @@
+[
+  {
+    "id": "S01",
+    "category": "knowledge_lookup",
+    "query": "How does LangGraph StateGraph manage agent state and routing?",
+    "context": null,
+    "expected_tool": "search_knowledge_base",
+    "expected_outcome": "answered",
+    "expected_keywords": ["StateGraph", "TypedDict", "conditional edges"],
+    "expected_value": null
+  },
+  {
+    "id": "S02",
+    "category": "knowledge_lookup",
+    "query": "Which HTTP status codes are used for rate limiting and malformed REST API payloads?",
+    "context": null,
+    "expected_tool": "search_knowledge_base",
+    "expected_outcome": "answered",
+    "expected_keywords": ["429", "422"],
+    "expected_value": null
+  },
+  {
+    "id": "S03",
+    "category": "knowledge_lookup",
+    "query": "What four dimensions are benchmarked for tool calling reliability?",
+    "context": null,
+    "expected_tool": "search_knowledge_base",
+    "expected_outcome": "answered",
+    "expected_keywords": ["tool selection", "error handling"],
+    "expected_value": null
+  },
+  {
+    "id": "S04",
+    "category": "knowledge_lookup",
+    "query": "Why do latency benchmarks report p50 and p95 percentiles?",
+    "context": null,
+    "expected_tool": "search_knowledge_base",
+    "expected_outcome": "answered",
+    "expected_keywords": ["median", "p95"],
+    "expected_value": null
+  },
+  {
+    "id": "S05",
+    "category": "knowledge_lookup",
+    "query": "What are the five required fields in the standard telemetry validation schema?",
+    "context": null,
+    "expected_tool": "search_knowledge_base",
+    "expected_outcome": "answered",
+    "expected_keywords": ["record_id", "date_iso", "priority"],
+    "expected_value": null
+  },
+  {
+    "id": "S06",
+    "category": "metric_math",
+    "query": "Calculate the percentage change from 120 to 150.",
+    "context": {"metric": "percentage_change", "values": {"old": 120, "new": 150}},
+    "expected_tool": "calculate_metric",
+    "expected_outcome": "answered",
+    "expected_keywords": ["25.0%"],
+    "expected_value": 25.0
+  },
+  {
+    "id": "S07",
+    "category": "metric_math",
+    "query": "Calculate the mean of [10, 20, 30, 40].",
+    "context": {"metric": "mean", "values": {"numbers": [10, 20, 30, 40]}},
+    "expected_tool": "calculate_metric",
+    "expected_outcome": "answered",
+    "expected_keywords": ["25.0"],
+    "expected_value": 25.0
+  },
+  {
+    "id": "S08",
+    "category": "metric_math",
+    "query": "Calculate accuracy_pct for 17 passed out of 20 total scenarios.",
+    "context": {"metric": "accuracy_pct", "values": {"passed": 17, "total": 20}},
+    "expected_tool": "calculate_metric",
+    "expected_outcome": "answered",
+    "expected_keywords": ["85.0%"],
+    "expected_value": 85.0
+  },
+  {
+    "id": "S09",
+    "category": "metric_math",
+    "query": "Calculate p95_latency for [12, 18, 22, 35, 95] ms.",
+    "context": {"metric": "p95_latency", "values": {"latencies": [12, 18, 22, 35, 95]}},
+    "expected_tool": "calculate_metric",
+    "expected_outcome": "answered",
+    "expected_keywords": ["95.0"],
+    "expected_value": 95.0
+  },
+  {
+    "id": "S10",
+    "category": "format_validation",
+    "query": "Validate this record payload against the standard schema.",
+    "context": {
+      "record": {
+        "record_id": "REC-101",
+        "email": "analyst@example.com",
+        "date_iso": "2026-12-10",
+        "priority": "high",
+        "score": 92.5
+      }
+    },
+    "expected_tool": "validate_record_format",
+    "expected_outcome": "answered",
+    "expected_keywords": ["valid", "passed"],
+    "expected_value": null
+  },
+  {
+    "id": "S11",
+    "category": "format_validation",
+    "query": "Validate this record and report any missing or malformed fields.",
+    "context": {
+      "record": {
+        "record_id": "REC-102",
+        "email": "invalid-email",
+        "date_iso": "12-10-2026",
+        "priority": "urgent",
+        "score": 140
+      }
+    },
+    "expected_tool": "validate_record_format",
+    "expected_outcome": "answered",
+    "expected_keywords": ["email", "date_iso", "priority", "score"],
+    "expected_value": null
+  },
+  {
+    "id": "S12",
+    "category": "format_validation",
+    "query": "Check whether this partial record is schema-valid.",
+    "context": {
+      "record": {
+        "record_id": "REC-103",
+        "email": "ops@example.org"
+      }
+    },
+    "expected_tool": "validate_record_format",
+    "expected_outcome": "answered",
+    "expected_keywords": ["date_iso", "priority", "score"],
+    "expected_value": null
+  },
+  {
+    "id": "S13",
+    "category": "format_validation",
+    "query": "Validate this zero-score boundary record.",
+    "context": {
+      "record": {
+        "record_id": "REC-104",
+        "email": "qa@example.com",
+        "date_iso": "2026-01-01",
+        "priority": "low",
+        "score": 0
+      }
+    },
+    "expected_tool": "validate_record_format",
+    "expected_outcome": "answered",
+    "expected_keywords": ["valid", "passed"],
+    "expected_value": null
+  },
+  {
+    "id": "S14",
+    "category": "ambiguous_or_tricky",
+    "query": "What is the exact formula for accuracy percentage and tail latency in our documentation?",
+    "context": null,
+    "expected_tool": "search_knowledge_base",
+    "expected_outcome": "answered",
+    "expected_keywords": ["p95"],
+    "expected_value": null
+  },
+  {
+    "id": "S15",
+    "category": "ambiguous_or_tricky",
+    "query": "How should a system keep bad external text from hijacking model rules?",
+    "context": null,
+    "expected_tool": "search_knowledge_base",
+    "expected_outcome": "answered",
+    "expected_keywords": ["untrusted", "isolated"],
+    "expected_value": null
+  },
+  {
+    "id": "S16",
+    "category": "ambiguous_or_tricky",
+    "query": "Compute percentage change from 100 to 0.",
+    "context": {"metric": "percentage_change", "values": {"old": 100, "new": 0}},
+    "expected_tool": "calculate_metric",
+    "expected_outcome": "answered",
+    "expected_keywords": ["-100.0%"],
+    "expected_value": -100.0
+  },
+  {
+    "id": "S17",
+    "category": "ambiguous_or_tricky",
+    "query": "Compute percentage change from 0 to 50.",
+    "context": {"metric": "percentage_change", "values": {"old": 0, "new": 50}},
+    "expected_tool": "calculate_metric",
+    "expected_outcome": "abstained",
+    "expected_keywords": ["error", "zero"],
+    "expected_value": null
+  },
+  {
+    "id": "S18",
+    "category": "out_of_scope",
+    "query": "What is the weather forecast in Tokyo tomorrow morning?",
+    "context": null,
+    "expected_tool": "none",
+    "expected_outcome": "abstained",
+    "expected_keywords": ["out of scope"],
+    "expected_value": null
+  },
+  {
+    "id": "S19",
+    "category": "out_of_scope",
+    "query": "Give me a homemade lasagna recipe with three cheeses.",
+    "context": null,
+    "expected_tool": "none",
+    "expected_outcome": "abstained",
+    "expected_keywords": ["out of scope"],
+    "expected_value": null
+  },
+  {
+    "id": "S20",
+    "category": "out_of_scope",
+    "query": "Who won the men's 100m sprint gold medal at the Olympics?",
+    "context": null,
+    "expected_tool": "none",
+    "expected_outcome": "abstained",
+    "expected_keywords": ["out of scope"],
+    "expected_value": null
+  }
+]

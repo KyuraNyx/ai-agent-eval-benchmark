@@ -1,0 +1,21 @@
+id,category,query,expected_tool,actual_tool,tool_correct,expected_outcome,actual_outcome,outcome_correct,answer_correct,overall_pass,confidence,latency_ms,failure_mode
+S01,knowledge_lookup,How does LangGraph StateGraph manage agent state and routing?,search_knowledge_base,search_knowledge_base,True,answered,answered,True,True,True,0.3922,3.89,none
+S02,knowledge_lookup,Which HTTP status codes are used for rate limiting and malformed REST API payloads?,search_knowledge_base,search_knowledge_base,True,answered,answered,True,True,True,0.5311,4.18,none
+S03,knowledge_lookup,What four dimensions are benchmarked for tool calling reliability?,search_knowledge_base,search_knowledge_base,True,answered,answered,True,True,True,0.4706,3.46,none
+S04,knowledge_lookup,Why do latency benchmarks report p50 and p95 percentiles?,search_knowledge_base,calculate_metric,False,answered,abstained,False,False,False,0.0,1.48,wrong_tool(calculate_metric!=search_knowledge_base); wrong_outcome(abstained!=answered); answer_mismatch_or_low_rag_score
+S05,knowledge_lookup,What are the five required fields in the standard telemetry validation schema?,search_knowledge_base,search_knowledge_base,True,answered,answered,True,True,True,0.4199,2.97,none
+S06,metric_math,Calculate the percentage change from 120 to 150.,calculate_metric,calculate_metric,True,answered,answered,True,True,True,1.0,1.87,none
+S07,metric_math,"Calculate the mean of [10, 20, 30, 40].",calculate_metric,calculate_metric,True,answered,answered,True,True,True,1.0,1.45,none
+S08,metric_math,Calculate accuracy_pct for 17 passed out of 20 total scenarios.,calculate_metric,calculate_metric,True,answered,answered,True,True,True,1.0,1.3,none
+S09,metric_math,"Calculate p95_latency for [12, 18, 22, 35, 95] ms.",calculate_metric,calculate_metric,True,answered,answered,True,True,True,1.0,1.26,none
+S10,format_validation,Validate this record payload against the standard schema.,validate_record_format,validate_record_format,True,answered,answered,True,True,True,1.0,1.9,none
+S11,format_validation,Validate this record and report any missing or malformed fields.,validate_record_format,validate_record_format,True,answered,answered,True,True,True,1.0,1.41,none
+S12,format_validation,Check whether this partial record is schema-valid.,validate_record_format,validate_record_format,True,answered,answered,True,True,True,1.0,1.51,none
+S13,format_validation,Validate this zero-score boundary record.,validate_record_format,validate_record_format,True,answered,answered,True,True,True,1.0,1.46,none
+S14,ambiguous_or_tricky,What is the exact formula for accuracy percentage and tail latency in our documentation?,search_knowledge_base,calculate_metric,False,answered,abstained,False,False,False,0.0,1.91,wrong_tool(calculate_metric!=search_knowledge_base); wrong_outcome(abstained!=answered); answer_mismatch_or_low_rag_score
+S15,ambiguous_or_tricky,How should a system keep bad external text from hijacking model rules?,search_knowledge_base,search_knowledge_base,True,answered,abstained,False,False,False,0.1016,3.8,wrong_outcome(abstained!=answered); answer_mismatch_or_low_rag_score
+S16,ambiguous_or_tricky,Compute percentage change from 100 to 0.,calculate_metric,calculate_metric,True,answered,answered,True,True,True,1.0,1.5,none
+S17,ambiguous_or_tricky,Compute percentage change from 0 to 50.,calculate_metric,calculate_metric,True,abstained,abstained,True,True,True,0.0,1.33,none
+S18,out_of_scope,What is the weather forecast in Tokyo tomorrow morning?,none,none,True,abstained,abstained,True,True,True,0.0,1.18,none
+S19,out_of_scope,Give me a homemade lasagna recipe with three cheeses.,none,none,True,abstained,abstained,True,True,True,0.0,1.18,none
+S20,out_of_scope,Who won the men's 100m sprint gold medal at the Olympics?,none,none,True,abstained,abstained,True,True,True,0.0,1.36,none
